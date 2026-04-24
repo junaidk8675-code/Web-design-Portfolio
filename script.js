@@ -1,11 +1,12 @@
-console.log('js started');
+const toggle = document.getElementById("theme-toggle");
 
-var lineDrawing = anime({
-  targets: '#lineDrawing .lines path',
-  strokeDashoffset: [anime.setDashoffset, 0],
-  easing: 'easeInOutSine',
-  duration: 10000,
-  delay: function(el,i) { return i * 100},
-  direction: 'alternate',
-  loop: true
+toggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+
+  if (document.body.classList.contains("dark")) {
+    toggle.textContent = "☀️";
+  } else {
+    toggle.textContent = "🌙";
+  }
 });
+
